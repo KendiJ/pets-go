@@ -1,0 +1,4 @@
+subscription_id = "$SUBSCRIPTION_ID"
+ssh_public_key  = "$SSH_PUBLIC_KEY"
+location        = "swedencentral"
+vm_size         = "Standard_B2ats_v2"

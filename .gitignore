@@ -1,0 +1,13 @@
+# OpenTofu / Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+crash.*.log
+
+# Environment configuration
+.env
+.env.*
+!.env.example
