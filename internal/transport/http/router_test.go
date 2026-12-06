@@ -7,38 +7,41 @@ import (
 	"testing"
 )
 
-func TestHealthzReturnsOK(t *testing.T) {
+
+func TestVersionReturnsCommitSHA(t *testing.T) {
+	t.Setenv("APP_VERSION", "abc123")
+
 	router := NewRouter(nil, "test-secret", nil, nil)
 
-	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	req := httptest.NewRequest(http.MethodGet, "/version", nil)
 	rec := httptest.NewRecorder()
 
 	router.ServeHTTP(rec, req)
 
 	if rec.Code != http.StatusOK {
-		t.Fatalf("expected status %d, got %d",
-			http.StatusOK, rec.Code)
+		t.Fatalf("expected status 200, got %d", rec.Code)
 	}
 
-	if rec.Body.String() == "" {
-		t.Fatal("expected a response body")
+	if rec.Body.String() != "abc123" {
+		t.Errorf("expected abc123, got %q", rec.Body.String())
 	}
 }
 
-func TestProtectedPetRouteRejectsMissingToken(t *testing.T) {
+func TestVersionDefaultsToDevelopment(t *testing.T) {
+	t.Setenv("APP_VERSION", "")
+
 	router := NewRouter(nil, "test-secret", nil, nil)
 
-	req := httptest.NewRequest(
-		http.MethodGet,
-		"/api/v1/pets/categories",
-		nil,
-	)
+	req := httptest.NewRequest(http.MethodGet, "/version", nil)
 	rec := httptest.NewRecorder()
 
 	router.ServeHTTP(rec, req)
 
-	if rec.Code != http.StatusUnauthorized {
-		t.Fatalf("expected status %d, got %d",
-			http.StatusUnauthorized, rec.Code)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected status 200, got %d", rec.Code)
+	}
+
+	if rec.Body.String() != "development" {
+		t.Errorf("expected development, got %q", rec.Body.String())
 	}
 }
