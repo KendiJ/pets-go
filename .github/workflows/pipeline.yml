@@ -1,5 +1,5 @@
 
-name: PetHub CI Pipeline
+name: PetHub CI/CD Pipeline
 
 on:
   push:
@@ -11,6 +11,9 @@ permissions:
   contents: read
 
 jobs:
+  # ==========================================
+  # STAGE 1: TEST
+  # ==========================================
   test:
     name: Test Go Backend
     runs-on: ubuntu-latest
@@ -34,6 +37,12 @@ jobs:
       - name: Run Go vet
         run: go vet ./...
 
+      - name: Validate deployment script
+        run: bash -n scripts/deploy.sh
+
+  # ==========================================
+  # STAGE 2: BUILD AND PUBLISH
+  # ==========================================
   image:
     name: Build and Publish Image
     needs: test
@@ -80,3 +89,88 @@ jobs:
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # ==========================================
+  # STAGE 3: DEPLOY AND VERIFY
+  # ==========================================
+  deploy:
+    name: Deploy to Azure
+    needs: image
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+    environment: production
+
+    concurrency:
+      group: pethub-production
+      cancel-in-progress: false
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      IMAGE: ${{ needs.image.outputs.image }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      VM_NAME: ${{ vars.AZURE_VM_NAME }}
+      PUBLIC_IP: ${{ vars.AZURE_PUBLIC_IP }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Authenticate with Azure using OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy application
+        run: |
+          set -euo pipefail
+
+          MIGRATION_BASE64=$(base64 -w 0 migrations/001_init.sql)
+          DEPLOY_SCRIPT_BASE64=$(base64 -w 0 scripts/deploy.sh)
+
+          az vm run-command invoke \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$VM_NAME" \
+            --command-id RunShellScript \
+            --scripts "printf '%s' '$DEPLOY_SCRIPT_BASE64' | base64 -d > /tmp/pethub-deploy.sh && /bin/bash /tmp/pethub-deploy.sh '$IMAGE' '$MIGRATION_BASE64'" \
+            --query 'value[0].message' \
+            -o tsv
+
+      - name: Verify deployment
+        run: |
+          set -euo pipefail
+
+          EXPECTED="$GITHUB_SHA"
+
+          for i in $(seq 1 30); do
+
+            ACTUAL=$(curl -fsS \
+              --max-time 5 \
+              "http://$PUBLIC_IP/version" || true)
+
+            if [ "$ACTUAL" = "$EXPECTED" ] &&
+               curl -fsS --max-time 5 \
+                 "http://$PUBLIC_IP/healthz" &&
+               curl -fsS --max-time 5 \
+                 "http://$PUBLIC_IP/readyz"; then
+
+              echo ""
+              echo "Deployment verified successfully"
+              echo "Expected: $EXPECTED"
+              echo "Actual:   $ACTUAL"
+              exit 0
+            fi
+
+            echo "Waiting for expected version..."
+            sleep 5
+
+          done
+
+          echo "Deployment verification failed"
+          exit 1
