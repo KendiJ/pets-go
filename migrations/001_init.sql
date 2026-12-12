@@ -28,13 +28,24 @@ CREATE INDEX idx_pets_category ON pets(category);
 
 INSERT INTO pets (category, breed_name, description, origin, lifespan, temperament, image_url) VALUES
 -- 1. DOGS (6)
-('dogs', 'Golden Retriever', 'Intelligent, friendly, and devoted companion known for its lustrous golden coat.', 'Scotland', '10-12 years', 'Friendly, Intelligent, Devoted', 'https://unsplash.com/photos/golden-retriever-in-autumn-leaves-tcUVpaiE0K4'),
-('dogs', 'German Shepherd', 'Courageous, confident, and smart working dog excelled at almost anything they are trained to do.', 'Germany', '9-13 years', 'Confident, Courageous, Smart', 'https://unsplash.com/photos/brown-and-black-german-shepherd-on-green-grass-field-IqF8B95ZFfs'),
-('dogs', 'French Bulldog', 'Playful, adaptable, and smart companion with signature bat ears and an affectionate nature.', 'France / England', '10-12 years', 'Adaptable, Playful, Smart', 'https://unsplash.com/photos/short-coated-tan-dog-sitting-on-white-fur-textile-jVOkrxUSzAQ'),
-('dogs', 'Siberian Husky', 'Thickly coated, compact sled dog of medium size and great endurance.', 'Siberia', '12-14 years', 'Loyal, Outgoing, Mischievous', 'https://images.unsplash.com/photo-1605568427561-40dd23c2acea?auto=format&fit=crop&w=800&q=80'),
-('dogs', 'Beagle', 'Merry, friendly, and curious scent hound bred primarily for tracking hare.', 'England', '12-15 years', 'Friendly, Curious, Merry', 'https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=800&q=80'),
-('dogs', 'Standard Poodle', 'Exceptionally smart and active breed with a hypoallergenic curly coat.', 'Germany / France', '12-15 years', 'Active, Proud, Very Smart', 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80'),
-
+(
+        'dogs',
+        'Golden Retriever',
+        'Intelligent, friendly, and devoted companion known for its lustrous golden coat.',
+        'Scotland',
+        '10-12 years',
+        'Friendly, Intelligent, Devoted',
+        'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80'
+    ),
+(
+        'dogs',
+        'German Shepherd',
+        'Courageous, confident, and smart working dog that excels at almost anything it is trained to do.',
+        'Germany',
+        '9-13 years',
+        'Confident, Courageous, Smart',
+        'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=800&q=80'
+    ),
 -- 2. CATS (6)
 ('cats', 'Maine Coon', 'Gentle giant of the cat world with a heavy shaggy coat and tufted ears.', 'United States', '12-15 years', 'Gentle, Friendly, Intelligent', 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80'),
 ('cats', 'Siamese', 'Sleek, vocal, and social feline famous for its striking blue almond-shaped eyes and color points.', 'Thailand', '15-20 years', 'Vocal, Affectionate, Social', 'https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=800&q=80'),
