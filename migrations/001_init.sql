@@ -35,7 +35,7 @@ INSERT INTO pets (category, breed_name, description, origin, lifespan, temperame
         'Scotland',
         '10-12 years',
         'Friendly, Intelligent, Devoted',
-        'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80'
+        'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80](https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80'
     ),
 (
         'dogs',
@@ -79,7 +79,14 @@ INSERT INTO pets (category, breed_name, description, origin, lifespan, temperame
 ('rodents', 'Degu', 'Day-active Chilean rodent with a tufted tail and complex social vocalizations.', 'Chile', '6-8 years', 'Diurnal, Playful, Cooperative', 'https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?auto=format&fit=crop&w=800&q=80'),
 
 -- 6. EXOTIC PETS (6)
-('exotic', 'Bearded Dragon', 'Calm, sun-loving Australian lizard known for its gentle demeanor and "arm-waving" gestures.', 'Australia', '10-15 years', 'Docile, Diurnal, Observant', 'https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=800&q=80'),
+(
+    'exotic', 
+    'Bearded Dragon', 
+    'Calm, sun-loving Australian lizard known for its gentle demeanor and "arm-waving" gestures.', 
+    'Australia', 
+    '10-15 years', 
+    'Docile, Diurnal, Observant', 
+    'https://images.unsplash.com/photo-1619816128374-a6b4766ca92c?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'),
 ('exotic', 'Veiled Chameleon', 'Arboreal lizard with independently rotating eyes, a prehensile tail, and color-shifting skin.', 'Yemen / Saudi Arabia', '5-8 years', 'Solitary, Calm, Observational', 'https://images.unsplash.com/photo-1540206395-68808572332f?auto=format&fit=crop&w=800&q=80'),
 ('exotic', 'Axolotl', 'Neotenic Mexican salamander with feathery external gills and regenerative abilities.', 'Lake Xochimilco, Mexico', '10-15 years', 'Aquatic, Peaceful, Nocturnal', 'https://images.unsplash.com/photo-1559253664-ca249d4608c6?auto=format&fit=crop&w=800&q=80'),
 ('exotic', 'African Pygmy Hedgehog', 'Spiny nocturnal insectivore that uncurls into a curious explorer once it trusts its handler.', 'Central & East Africa', '4-6 years', 'Nocturnal, Solitary, Inquisitive', 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80'),
