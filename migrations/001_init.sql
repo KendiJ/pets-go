@@ -55,7 +55,7 @@ INSERT INTO pets (category, breed_name, description, origin, lifespan, temperame
         'Energetic, Courageous, Smart',
         'https://images.unsplash.com/photo-1605244863941-3a3ed921c60d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
     ),
-    (
+(
         'dogs',
         'Poodle V2',
         'Smart, energetic water dogs with a curly, low-shedding coat.',
