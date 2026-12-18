@@ -11,9 +11,6 @@ permissions:
   contents: read
 
 jobs:
-  # ==========================================
-  # STAGE 1: TEST
-  # ==========================================
   test:
     name: Test Go Backend
     runs-on: ubuntu-latest
@@ -40,9 +37,6 @@ jobs:
       - name: Validate deployment script
         run: bash -n scripts/deploy.sh
 
-  # ==========================================
-  # STAGE 2: BUILD AND PUBLISH
-  # ==========================================
   image:
     name: Build and Publish Image
     needs: test
@@ -90,9 +84,6 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # ==========================================
-  # STAGE 3: DEPLOY AND VERIFY
-  # ==========================================
   deploy:
     name: Deploy to Azure
     needs: image

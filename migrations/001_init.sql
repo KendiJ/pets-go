@@ -46,6 +46,24 @@ INSERT INTO pets (category, breed_name, description, origin, lifespan, temperame
         'Confident, Courageous, Smart',
         'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=800&q=80'
     ),
+(
+        'dogs',
+        'Poodle',
+        'Smart, energetic water dogs with a curly, low-shedding coat.',
+        'Germany',
+        '10-18 years',
+        'Energetic, Courageous, Smart',
+        'https://images.unsplash.com/photo-1605244863941-3a3ed921c60d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+    ),
+    (
+        'dogs',
+        'Poodle V2',
+        'Smart, energetic water dogs with a curly, low-shedding coat.',
+        'Germany',
+        '10-18 years',
+        'Energetic, Courageous, Smart',
+        'https://images.unsplash.com/photo-1605244863941-3a3ed921c60d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+    ),
 -- 2. CATS (6)
 ('cats', 'Maine Coon', 'Gentle giant of the cat world with a heavy shaggy coat and tufted ears.', 'United States', '12-15 years', 'Gentle, Friendly, Intelligent', 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80'),
 ('cats', 'Siamese', 'Sleek, vocal, and social feline famous for its striking blue almond-shaped eyes and color points.', 'Thailand', '15-20 years', 'Vocal, Affectionate, Social', 'https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=800&q=80'),
@@ -58,9 +76,23 @@ INSERT INTO pets (category, breed_name, description, origin, lifespan, temperame
 ('fish', 'Betta Splendens', 'Jewel-bright Siamese fighting fish with dramatic flowing fins and bold personality.', 'Southeast Asia', '3-5 years', 'Territorial, Solitary, Active', 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=80'),
 ('fish', 'Ocellaris Clownfish', 'Vibrant orange and white marine fish that forms symbiotic bonds with sea anemones.', 'Indo-Pacific', '6-10 years', 'Peaceful, Hardy, Reef-Safe', 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=800&q=80'),
 ('fish', 'Fancy Goldfish', 'Classic coldwater ornamental fish with metallic scales and flowing double tails.', 'East Asia', '10-15 years', 'Social, Peaceful, Forager', 'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80'),
-('fish', 'Blue Tang', 'Brilliant royal-blue reef fish with yellow tail accents that thrives in spacious marine tanks.', 'Indo-Pacific', '8-20 years', 'Active Swimmer, Semi-Aggressive', 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80'),
+(
+    'fish', 
+    'Blue Tang', 
+    'Brilliant royal-blue reef fish with yellow tail accents that thrives in spacious marine tanks.', 
+    'Indo-Pacific',
+    '8-20 years', 
+    'Active Swimmer, Semi-Aggressive', 
+    'https://images.unsplash.com/photo-1701299762068-fa90e1234d45?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'),
 ('fish', 'Freshwater Angelfish', 'Graceful cichlid with triangular dorsal and anal fins suited for planted aquariums.', 'Amazon Basin', '10-12 years', 'Semi-Aggressive, Graceful', 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80'),
-('fish', 'Nishikigoi (Koi)', 'Ornamental domesticated carp prized in outdoor ponds for intricate color patterns.', 'Japan', '25-35 years', 'Calm, Friendly, Resilient', 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80'),
+(
+    'fish', 
+    'Nishikigoi (Koi)', 
+    'Ornamental domesticated carp prized in outdoor ponds for intricate color patterns.', 
+    'Japan', 
+    '25-35 years', 
+    'Calm, Friendly, Resilient', 
+    'https://images.unsplash.com/photo-1619207524819-ca9a77b82020?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'),
 
 -- 4. BIRDS (6)
 ('birds', 'Scarlet Macaw', 'Large, striking tropical parrot with brilliant red, yellow, and blue plumage.', 'Central & South America', '40-50 years', 'Intelligent, Vocal, Social', 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80'),
